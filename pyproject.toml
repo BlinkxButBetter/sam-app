@@ -1,0 +1,14 @@
+[project]
+name = "samuh"
+version = "0.1.0"
+description = "Minimal Instagram-like Flask app with toxic comment moderation"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0.0",
+    "flask-sqlalchemy>=3.1.1",
+    "better-profanity>=0.7.0",
+]
+
+[dependency-groups]
+dev = []

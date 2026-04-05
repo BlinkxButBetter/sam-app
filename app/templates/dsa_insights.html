@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="feed-head">
+    <h2>DSA Insights</h2>
+    <a class="button-link" href="{{ url_for('main.feed') }}">Back to Feed</a>
+</section>
+
+<section class="card">
+    <h3>Graph: User Interaction Edges (Weighted)</h3>
+    {% if insights.graph_edges %}
+        <ul class="mono-list">
+            {% for edge in insights.graph_edges %}
+                <li>{{ edge.from }} --({{ edge.weight }})--> {{ edge.to }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">Not enough interactions to build graph edges yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Graph Traversal: BFS from You</h3>
+    {% if insights.bfs_usernames %}
+        <p>{{ insights.bfs_usernames | join(' -> ') }}</p>
+    {% else %}
+        <p class="muted">No BFS traversal available yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Adjacency List</h3>
+    {% if insights.adjacency %}
+        {% for user, neighbors in insights.adjacency.items() %}
+            <div class="adj-block">
+                <strong>{{ user }}</strong>
+                {% if neighbors %}
+                    <ul>
+                        {% for neighbor in neighbors %}
+                            <li>{{ neighbor.neighbor }} (w={{ neighbor.weight }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">No neighbors</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Tree: Post -> Comments</h3>
+    {% if insights.tree_forest %}
+        {% for root in insights.tree_forest %}
+            <div class="tree-node">
+                <p><strong>{{ root.label }}</strong></p>
+                <p class="muted">Caption: {{ root.caption }}</p>
+                {% if root.children %}
+                    <ul>
+                        {% for child in root.children %}
+                            <li>{{ child.label }}: {{ child.content }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">No child nodes</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">No post tree available yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Tree Traversal: DFS Preorder</h3>
+    {% if insights.dfs_traversal %}
+        <ul class="mono-list">
+            {% for label in insights.dfs_traversal %}
+                <li>{{ label }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No DFS traversal available yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h3>Recommendations (Graph Based)</h3>
+    <h4>Suggested Users</h4>
+    {% if insights.user_recommendations %}
+        <ul>
+            {% for rec in insights.user_recommendations %}
+                <li>@{{ rec.username }} | score={{ rec.score }} | {{ rec.reason }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No user recommendation candidates yet.</p>
+    {% endif %}
+
+    <h4>Suggested Posts</h4>
+    {% if insights.post_recommendations %}
+        <ul>
+            {% for post in insights.post_recommendations %}
+                <li>Post #{{ post.post_id }} by @{{ post.author }}: {{ post.caption }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted">No post recommendations yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

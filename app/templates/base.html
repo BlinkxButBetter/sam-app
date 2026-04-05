@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samuh</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <h1><a href="{{ url_for('main.feed') if g.current_user else url_for('main.login') }}">Samuh</a></h1>
+            <div>
+                {% if g.current_user %}
+                    <span class="muted">@{{ g.current_user.username }}</span>
+                    <a href="{{ url_for('main.feed') }}">Feed</a>
+                    <a href="{{ url_for('main.create_post') }}">Create Post</a>
+                    <a href="{{ url_for('main.dsa_insights') }}">DSA Insights</a>
+                    <a href="{{ url_for('main.logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('main.login') }}">Login</a>
+                    <a href="{{ url_for('main.signup') }}">Signup</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-list">
+                    {% for category, message in messages %}
+                        <div class="flash {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

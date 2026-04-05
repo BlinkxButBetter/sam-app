@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Create Post</h2>
+    <form method="post" enctype="multipart/form-data" class="form-stack">
+        <label for="caption">Caption</label>
+        <textarea id="caption" name="caption" rows="4" placeholder="Write something..." required></textarea>
+
+        <label for="image_file">Image upload (optional, max 2MB)</label>
+        <input id="image_file" name="image_file" type="file" accept="image/*" />
+
+        <button type="submit">Publish</button>
+    </form>
+</section>
+{% endblock %}
